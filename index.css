@@ -1,0 +1,293 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Tamil Restaurant Theme - Premium Colors */
+    --background: 60 100% 98%; /* Ivory background */
+    --foreground: 0 0% 15%; /* Dark text */
+
+    --card: 0 0% 100%; /* White cards */
+    --card-foreground: 0 0% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 15%;
+
+    /* Ruby Red Primary */
+    --primary: 0 66% 42%; /* Ruby Red #B22222 */
+    --primary-foreground: 60 100% 98%;
+
+    /* Gold Secondary */
+    --secondary: 51 100% 50%; /* Gold #FFD700 */
+    --secondary-foreground: 0 0% 15%;
+
+    --muted: 60 30% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    /* Dark Green Accent */
+    --accent: 120 100% 20%; /* Dark Green #006400 */
+    --accent-foreground: 60 100% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 60 100% 98%;
+
+    --border: 60 15% 90%;
+    --input: 60 15% 90%;
+    --ring: 0 66% 42%;
+
+    --radius: 0.75rem;
+
+    /* Tamil Restaurant Specific Variables */
+    --ruby-red: 0 66% 42%;
+    --ruby-red-light: 0 66% 52%;
+    --ruby-red-dark: 0 66% 32%;
+    
+    --gold: 51 100% 50%;
+    --gold-light: 51 100% 60%;
+    --gold-dark: 51 100% 40%;
+    
+    --ivory: 60 100% 98%;
+    --ivory-dark: 60 30% 94%;
+    
+    --forest-green: 120 100% 20%;
+    --forest-green-light: 120 100% 30%;
+    
+    /* Gradients */
+    --gradient-royal: linear-gradient(135deg, hsl(var(--ruby-red)) 0%, hsl(var(--gold)) 100%);
+    --gradient-sunset: linear-gradient(180deg, hsl(var(--gold-light)) 0%, hsl(var(--ruby-red-light)) 100%);
+    --gradient-forest: linear-gradient(45deg, hsl(var(--forest-green)) 0%, hsl(var(--forest-green-light)) 100%);
+    
+    /* Shadows */
+    --shadow-royal: 0 10px 40px -10px hsl(var(--ruby-red) / 0.3);
+    --shadow-gold: 0 0 50px hsl(var(--gold) / 0.4);
+    --shadow-elegant: 0 20px 60px -20px hsl(var(--ruby-red) / 0.25);
+    
+    /* Tamil Pattern Variables */
+    --pattern-opacity: 0.1;
+    --glass-bg: hsla(var(--ivory), 0.95);
+    --glass-border: hsla(var(--gold), 0.3);
+  }
+
+  .dark {
+    /* Dark mode for Tamil Restaurant */
+    --background: 0 0% 8%; /* Very dark background */
+    --foreground: 60 100% 95%; /* Light ivory text */
+
+    --card: 0 0% 12%; /* Dark cards */
+    --card-foreground: 60 100% 95%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 60 100% 95%;
+
+    --primary: 0 66% 52%; /* Brighter ruby in dark mode */
+    --primary-foreground: 60 100% 98%;
+
+    --secondary: 51 100% 60%; /* Brighter gold in dark mode */
+    --secondary-foreground: 0 0% 8%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 60 30% 70%;
+
+    --accent: 120 100% 30%; /* Brighter green in dark mode */
+    --accent-foreground: 60 100% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 60 100% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 0 66% 52%;
+
+    /* Tamil Restaurant Dark Variables */
+    --ruby-red: 0 66% 52%;
+    --ruby-red-light: 0 66% 62%;
+    --ruby-red-dark: 0 66% 42%;
+    
+    --gold: 51 100% 60%;
+    --gold-light: 51 100% 70%;
+    --gold-dark: 51 100% 50%;
+    
+    --ivory: 60 100% 95%;
+    --ivory-dark: 60 30% 85%;
+    
+    --forest-green: 120 100% 30%;
+    --forest-green-light: 120 100% 40%;
+    
+    /* Dark mode specific adjustments */
+    --glass-bg: hsla(0, 0%, 12%, 0.9);
+    --glass-border: hsla(var(--gold), 0.4);
+    --pattern-opacity: 0.05;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-serif;
+    background: var(--gradient-royal);
+    background-attachment: fixed;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Tamil Restaurant Component Styles */
+  .glass-card {
+    @apply backdrop-blur-lg rounded-lg border;
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+    box-shadow: var(--shadow-elegant);
+  }
+  
+  .royal-gradient {
+    background: var(--gradient-royal);
+  }
+  
+  .sunset-gradient {
+    background: var(--gradient-sunset);
+  }
+  
+  .forest-gradient {
+    background: var(--gradient-forest);
+  }
+  
+  .tamil-pattern {
+    position: relative;
+  }
+  
+  .tamil-pattern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: var(--pattern-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FFD700' fill-opacity='0.3'%3E%3Cpath d='M30 30c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm0 0c0 11.046 8.954 20 20 20s20-8.954 20-20-8.954-20-20-20-20 8.954-20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  
+  .spice-text {
+    background: var(--gradient-royal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+  }
+  
+  .hover-glow {
+    transition: all 0.3s ease;
+  }
+  
+  .hover-glow:hover {
+    box-shadow: var(--shadow-gold);
+    transform: translateY(-2px);
+  }
+  
+  .floating-animation {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .slide-in-left {
+    animation: slideInLeft 0.8s ease-out;
+  }
+  
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  .slide-in-right {
+    animation: slideInRight 0.8s ease-out;
+  }
+  
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  .fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .scale-on-hover {
+    transition: transform 0.3s ease;
+  }
+  
+  .scale-on-hover:hover {
+    transform: scale(1.05);
+  }
+  
+  .tamil-button {
+    @apply px-8 py-3 rounded-full font-semibold transition-all duration-300;
+    background: var(--gradient-royal);
+    color: hsl(var(--ivory));
+    border: 2px solid transparent;
+    box-shadow: var(--shadow-royal);
+  }
+  
+  .tamil-button:hover {
+    background: hsl(var(--ivory));
+    color: hsl(var(--ruby-red));
+    border-color: hsl(var(--gold));
+    box-shadow: var(--shadow-gold);
+    transform: translateY(-2px);
+  }
+  
+  .section-divider {
+    height: 2px;
+    background: var(--gradient-royal);
+    position: relative;
+  }
+  
+  .section-divider::before {
+    content: '❋';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: hsl(var(--background));
+    color: hsl(var(--gold));
+    padding: 0 1rem;
+    font-size: 1.5rem;
+  }
+}
